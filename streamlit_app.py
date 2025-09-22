@@ -255,6 +255,9 @@ else:
             title=f"<b>1-1 지도: 연도별 해수온 편차(Anomaly) 분포 ({year_selected})</b><br><span style='font-size:12px;'>과거 30년(1971-2000) 평균 대비</span>"
         )
         st.plotly_chart(fig_map, use_container_width=True)
+        st.markdown("""
+        지난 수십 년간 전 세계 평균 해수온은 꾸준히 상승해왔다. 특히 한반도 주변 해역은 전 세계 평균보다 빠른 속도로 온도가 오르고 있으며, 최근에는 ‘해양 열파(marine heatwave)’ 현상이 빈번하게 발생하고 있다.
+        """)
 
         st.markdown("---")
         st.markdown("### 1-2. 산호 백화(bleaching) 지도")
@@ -273,20 +276,20 @@ else:
 
         for status_name, props in statuses.items():
             df_subset = current_coral_sites[current_coral_sites['status'] == props['status_val']]
-            if not df_subset.empty:
-                fig_coral.add_trace(go.Scattergeo(
-                    lon=df_subset['lon'],
-                    lat=df_subset['lat'],
-                    name=status_name,
-                    mode='markers',
-                    marker=dict(
-                        size=15,
-                        color=props['color'],
-                        line=dict(width=1, color='black')
-                    ),
-                    text=df_subset['name'],
-                    hovertemplate='<b>%{text}</b><br>상태: ' + status_name + '<extra></extra>'
-                ))
+            # 데이터 유무와 상관없이 범례에 항상 표시되도록 수정
+            fig_coral.add_trace(go.Scattergeo(
+                lon=df_subset['lon'],
+                lat=df_subset['lat'],
+                name=status_name,
+                mode='markers',
+                marker=dict(
+                    size=15,
+                    color=props['color'],
+                    line=dict(width=1, color='black')
+                ),
+                text=df_subset['name'],
+                hovertemplate='<b>%{text}</b><br>상태: ' + status_name + '<extra></extra>'
+            ))
         
         # 지도 색상 설정 통합 (오류 수정)
         fig_coral.update_geos(
@@ -311,6 +314,9 @@ else:
             )
         )
         st.plotly_chart(fig_coral, use_container_width=True)
+        st.markdown("""
+        해수온 상승은 산호 백화 현상, 해양 산성화, 해류 변화를 불러일으킨다. 특히 열대와 아열대 지역의 산호초는 수온 변화에 민감하여, 단 몇 도의 상승만으로도 대규모 백화 현상이 발생한다.
+        """)
 
 
     # -----------------------------
@@ -325,6 +331,9 @@ else:
                                           hovertemplate='연도: %{x}<br>어획량: %{y:,.0f}톤<extra></extra>'))
         fig_fish.update_layout(template='plotly_white', height=450, xaxis_title='Year', yaxis_title='어획량 (톤)')
         st.plotly_chart(fig_fish, use_container_width=True)
+        st.markdown("""
+        해수온 상승은 해양 생물 다양성을 위협한다. 토착 어종의 개체수는 감소하고, 일부 종은 더 차가운 수역으로 이동한다. 동시에 플랑크톤과 저서생물의 변화가 먹이사슬에 영향을 주어 해양 생태계의 균형이 흔들린다.
+        """)
 
         st.markdown("---")
         st.markdown("### 2-2. 수산업 총 생산량 변화")
@@ -333,6 +342,9 @@ else:
                                       hovertemplate='연도: %{x}<br>생산량: %{y:,.0f} 톤<extra></extra>'))
         fig_prod.update_layout(template='plotly_white', height=450, xaxis_title='Year', yaxis_title='총 생산량 (톤)')
         st.plotly_chart(fig_prod, use_container_width=True)
+        st.markdown("""
+        해수온 상승은 결국 인간의 삶에도 직접적인 충격을 준다. 수산업 생산량이 감소하면서 어업 수익이 줄고, 이는 곧 지역사회 경제와 식량 안보 문제로 이어진다. 특히 어업 의존도가 높은 해안 지역 주민들에게는 생존의 문제가 된다.
+        """)
 
     # -----------------------------
     # 페이지: 결론 & 참고자료
